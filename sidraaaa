@@ -1,0 +1,67 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class BankAccount {
+    string holderName;
+    double balance;
+
+public:
+    // Constructor
+    BankAccount(string n, double b) {
+        cout << "Constructor called for " << n << endl;
+        if (b < 0) {
+            throw "Error: Initial balance cannot be negative";
+        }
+        holderName = n;
+        balance = b;
+    }
+
+    // Withdraw function
+    void withdraw(double amount) {
+        if (amount > balance) {
+            throw "Error: Not enough balance to withdraw";
+        }
+        balance -= amount;
+        cout << "Withdrawal successful. Remaining Balance = " << balance << endl;
+    }
+
+    // Destructor
+    ~BankAccount() {
+        cout << "Destructor called for " << holderName << endl;
+    }
+};
+
+int main() {
+    try {
+        BankAccount* acc1 = new BankAccount("Ayesha", 8000);
+        acc1->withdraw(3000);
+        delete acc1;
+    }
+    catch (const char* msg) {
+        cout << msg << endl;
+    }
+
+    cout << endl;
+
+    try {
+        BankAccount* acc2 = new BankAccount("Hamza", -2500);
+        delete acc2;
+    }
+    catch (const char* msg) {
+        cout << msg << endl;
+    }
+
+    cout << endl;
+
+    try {
+        BankAccount* acc3 = new BankAccount("Zara", 2000);
+        acc3->withdraw(3500);
+        delete acc3;
+    }
+    catch (const char* msg) {
+        cout << msg << endl;
+    }
+
+    return 0;
+}
